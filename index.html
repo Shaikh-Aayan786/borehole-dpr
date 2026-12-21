@@ -471,6 +471,7 @@ const localApi = {
     try { me = JSON.parse(sess.getItem(KEY + '-session')); } catch (e) { me = null; }
   },
   async login(id, pw) {
+    id = id.toLowerCase();   // IDs are case-insensitive, as in Supabase mode
     const isAdmin = db.admin.id === id && db.admin.pass === pw;
     const u = isAdmin ? db.admin : db.users.find(x => x.id === id && x.pass === pw);
     if (!u) return false;
@@ -495,6 +496,7 @@ const localApi = {
     catch (e) { if (i >= 0) db.entries[i] = before; else db.entries.pop(); throw e; }
   },
   async addUser({ id, pass, name }) {
+    id = id.toLowerCase();
     if (db.users.some(u => u.id === id) || id === db.admin.id) throw new Error('That ID is already in use.');
     db.users.push({ id, pass, name }); save();
   },
@@ -1176,7 +1178,7 @@ function reportsView() {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([lines.map(l => l.map(q).join(',')).join('\r\n')], { type: 'text/csv' }));
     a.download = `borehole-report-${repMonth || 'all'}.csv`;
-    a.click(); URL.revokeObjectURL(a.href);
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);   // revoking at once can cancel the download in some browsers
   };
 }
 

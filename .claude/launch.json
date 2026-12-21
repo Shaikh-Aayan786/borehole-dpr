@@ -3,9 +3,9 @@
   "configurations": [
     {
       "name": "borehole-ui",
-      "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "5173", "--bind", "127.0.0.1"],
-      "port": 5173
+      "runtimeExecutable": "node",
+      "runtimeArgs": [".claude/serve.js", "5180"],
+      "port": 5180
     }
   ]
 }
